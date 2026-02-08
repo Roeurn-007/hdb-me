@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>My Birthday - 08 Feb 2026</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    
+    <!-- Main Container -->
+    <div class="wrapper">
+        <!-- Start Page -->
+        <div id="start" class="page show">
+            <div class="header">
+                <h1><i class="fas fa-birthday-cake"></i> Happy Birthday <i class="fas fa-birthday-cake"></i></h1>
+                <p class="date">🎉 February 08, 2026 🎉</p>
+            </div>
+        
+            
+            <div class="login-box">
+                <h2><i class="fas fa-user"></i> What should I call you?</h2>
+                <input type="text" id="nameInput" placeholder="Your name here...">
+                
+                <div class="action">
+                    <button onclick="startCountdown()" class="btn">
+                        <i class="fas fa-gift"></i> Open My Birthday Surprise
+                    </button>
+    
+                </div>
+            </div>
+            
+
+        </div>
+        
+        <!-- Countdown Page -->
+        <div id="countdown" class="page">
+            <div class="countdown-content">
+                <h2><i class="fas fa-hourglass-half"></i> Get Ready!</h2>
+                <div class="counter" id="counter">3</div>
+                <p class="loading">
+                    <span class="dot">.</span>
+                    <span class="dot">.</span>
+                    <span class="dot">.</span>
+                    Preparing birthday magic
+                </p>
+                <div class="spinner"></div>
+            </div>
+        </div>
+        
+        <!-- Birthday Page -->
+        <div id="birthday" class="page">
+            <div class="celebration">
+                <h1 id="bdayTitle">Happy Birthday!</h1>
+                
+                <div class="birthday-cake">
+                    <div class="plate"></div>
+                    <div class="layer bottom"></div>
+                    <div class="layer middle"></div>
+                    <div class="layer top"></div>
+                    <div class="candle"></div>
+                    <div class="candle"></div>
+                    <div class="candle"></div>
+                </div>
+                
+                <div class="message-box" id="message">
+                    <i class="fas fa-quote-left"></i>
+                    <p id="messageText">Your message will appear here...</p>
+                    <i class="fas fa-quote-right"></i>
+                </div>
+                
+                
+                <div class="actions">
+                    <button onclick="showNewMessage()" class="btn">
+                        <i class="fas fa-redo"></i> New Message
+                    </button>
+                    <button onclick="goBack()" class="btn btn-alt">
+                        <i class="fas fa-home"></i> Start Over
+                    </button>
+                </div>
+                
+                <p class="footer-note">
+                    Made with <i class="fas fa-heart"></i> for my birthday 2026
+                </p>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Audio Elements -->
+    <audio id="bgMusic" loop>
+        <source src="https://assets.mixkit.co/music/preview/mixkit-happy-birthday-to-you-443.mp3" type="audio/mpeg">
+    </audio>
+    <audio id="popSound">
+        <source src="https://assets.mixkit.co/sfx/preview/mixkit-balloon-pop-2929.mp3" type="audio/mpeg">
+    </audio>
+    
+    <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,602 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: linear-gradient(135deg, #ffafbd, #ffc3a0);
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    overflow-x: hidden;
+}
+
+/* Music Button */
+.music-btn {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    background: white;
+    border: none;
+    font-size: 20px;
+    color: #ff6b8b;
+    cursor: pointer;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+    z-index: 100;
+    transition: all 0.3s;
+}
+
+.music-btn:hover {
+    transform: scale(1.1);
+    background: #ff6b8b;
+    color: white;
+}
+
+/* Main Wrapper */
+.wrapper {
+    width: 100%;
+    max-width: 500px;
+    background: rgba(255, 255, 255, 0.95);
+    border-radius: 25px;
+    padding: 30px;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+    backdrop-filter: blur(10px);
+}
+
+/* Pages */
+.page {
+    display: none;
+    animation: fadeIn 0.5s ease-out;
+}
+
+.page.show {
+    display: block;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Start Page */
+.header {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.header h1 {
+    color: #ff6b8b;
+    font-size: 28px;
+    margin-bottom: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 15px;
+}
+
+.date {
+    color: #ff8e53;
+    font-size: 18px;
+    font-weight: 600;
+}
+
+.intro {
+    background: #fff5f7;
+    padding: 20px;
+    border-radius: 15px;
+    margin-bottom: 25px;
+    border-left: 4px solid #ff6b8b;
+}
+
+.intro p {
+    color: #555;
+    font-size: 16px;
+    line-height: 1.5;
+}
+
+/* Login Box */
+.login-box {
+    background: white;
+    padding: 25px;
+    border-radius: 20px;
+    margin: 30px 0;
+    border: 3px solid #ffd6e0;
+    box-shadow: 0 10px 20px rgba(255, 107, 139, 0.1);
+}
+
+.login-box h2 {
+    color: #ff6b8b;
+    margin-bottom: 20px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 22px;
+}
+
+input {
+    width: 100%;
+    padding: 18px;
+    margin: 15px 0;
+    border: 2px solid #ffd6e0;
+    border-radius: 12px;
+    font-size: 16px;
+    outline: none;
+    transition: all 0.3s;
+    background: #fff9fb;
+}
+
+input:focus {
+    border-color: #ff6b8b;
+    box-shadow: 0 0 0 3px rgba(255, 107, 139, 0.2);
+}
+
+input::placeholder {
+    color: #aaa;
+}
+
+/* Buttons */
+.btn {
+    background: linear-gradient(to right, #ff6b8b, #ff8e53);
+    color: white;
+    border: none;
+    padding: 18px 35px;
+    font-size: 17px;
+    border-radius: 50px;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    transition: all 0.3s;
+    font-weight: 600;
+    box-shadow: 0 8px 20px rgba(255, 107, 139, 0.3);
+}
+
+.btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 12px 25px rgba(255, 107, 139, 0.4);
+}
+
+.btn:active {
+    transform: translateY(-1px);
+}
+
+.btn-alt {
+    background: linear-gradient(to right, #36d1dc, #5b86e5);
+}
+
+.action {
+    text-align: center;
+    margin-top: 25px;
+}
+
+.hint {
+    color: #888;
+    font-size: 14px;
+    margin-top: 10px;
+    font-style: italic;
+}
+
+/* Tips */
+.tips {
+    background: #f0f9ff;
+    padding: 15px;
+    border-radius: 15px;
+    margin-top: 25px;
+    border: 2px dashed #36d1dc;
+}
+
+.tips p {
+    color: #555;
+    margin: 8px 0;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+/* Countdown Page */
+.countdown-content {
+    text-align: center;
+    padding: 40px 20px;
+}
+
+.countdown-content h2 {
+    color: #ff6b8b;
+    font-size: 28px;
+    margin-bottom: 30px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+}
+
+.counter {
+    font-size: 100px;
+    font-weight: bold;
+    color: #ff6b8b;
+    margin: 40px 0;
+    text-shadow: 3px 3px 0 #ffd6e0;
+    animation: pulse 1s infinite;
+}
+
+@keyframes pulse {
+
+    0%,
+    100% {
+        transform: scale(1);
+    }
+
+    50% {
+        transform: scale(1.1);
+    }
+}
+
+.loading {
+    color: #666;
+    font-size: 18px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    margin: 20px 0;
+}
+
+.dot {
+    animation: blink 1.4s infinite;
+    font-size: 24px;
+}
+
+.dot:nth-child(1) {
+    animation-delay: 0s;
+}
+
+.dot:nth-child(2) {
+    animation-delay: 0.2s;
+}
+
+.dot:nth-child(3) {
+    animation-delay: 0.4s;
+}
+
+@keyframes blink {
+
+    0%,
+    100% {
+        opacity: 0.2;
+    }
+
+    50% {
+        opacity: 1;
+    }
+}
+
+.spinner {
+    width: 50px;
+    height: 50px;
+    border: 5px solid #f3f3f3;
+    border-top: 5px solid #ff6b8b;
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+    margin: 30px auto;
+}
+
+@keyframes spin {
+    0% {
+        transform: rotate(0deg);
+    }
+
+    100% {
+        transform: rotate(360deg);
+    }
+}
+
+/* Birthday Page */
+.celebration {
+    text-align: center;
+}
+
+#bdayTitle {
+    color: #ff6b8b;
+    font-size: 32px;
+    margin-bottom: 30px;
+    text-shadow: 2px 2px 0 #ffd6e0;
+}
+
+/* Cake */
+.birthday-cake {
+    width: 250px;
+    height: 180px;
+    margin: 30px auto;
+    position: relative;
+}
+
+.plate {
+    width: 270px;
+    height: 20px;
+    background: #8B4513;
+    border-radius: 10px;
+    position: absolute;
+    bottom: 0;
+    left: -10px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+}
+
+.layer {
+    position: absolute;
+    border-radius: 50% 50% 0 0;
+    box-shadow: inset 0 -8px 0 rgba(0, 0, 0, 0.1);
+}
+
+.layer.bottom {
+    width: 220px;
+    height: 70px;
+    background: #FFB6C1;
+    bottom: 20px;
+    left: 15px;
+}
+
+.layer.middle {
+    width: 180px;
+    height: 60px;
+    background: #FF8E9E;
+    bottom: 80px;
+    left: 35px;
+}
+
+.layer.top {
+    width: 140px;
+    height: 50px;
+    background: #FF6B8B;
+    bottom: 130px;
+    left: 55px;
+}
+
+.candle {
+    width: 12px;
+    height: 50px;
+    background: white;
+    position: absolute;
+    bottom: 160px;
+    border-radius: 6px;
+    box-shadow: inset 0 -10px 0 #ffd6e0;
+}
+
+.candle:nth-child(5) {
+    left: 90px;
+}
+
+.candle:nth-child(6) {
+    left: 120px;
+}
+
+.candle:nth-child(7) {
+    left: 150px;
+}
+
+.candle::after {
+    content: '';
+    width: 20px;
+    height: 35px;
+    background: linear-gradient(to bottom, #FFD700, #FF8C00);
+    position: absolute;
+    top: -30px;
+    left: -4px;
+    border-radius: 50% 50% 20% 20%;
+    animation: flicker 0.5s infinite alternate;
+    filter: blur(1px);
+}
+
+@keyframes flicker {
+    0% {
+        transform: scale(1);
+        opacity: 0.9;
+    }
+
+    100% {
+        transform: scale(1.1);
+        opacity: 1;
+    }
+}
+
+/* Message Box */
+.message-box {
+    background: white;
+    padding: 25px;
+    border-radius: 20px;
+    margin: 40px 0;
+    border: 3px solid #ffd6e0;
+    position: relative;
+    min-height: 120px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.message-box i {
+    color: #ff6b8b;
+    font-size: 24px;
+    position: absolute;
+}
+
+.message-box i.fa-quote-left {
+    top: 15px;
+    left: 15px;
+}
+
+.message-box i.fa-quote-right {
+    bottom: 15px;
+    right: 15px;
+}
+
+#messageText {
+    color: #555;
+    font-size: 18px;
+    line-height: 1.6;
+    font-style: italic;
+    padding: 0 40px;
+}
+
+/* Surprises */
+.surprises {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 15px;
+    margin: 40px 0;
+}
+
+.item {
+    background: linear-gradient(135deg, #ffafbd, #ffc3a0);
+    padding: 20px 10px;
+    border-radius: 15px;
+    cursor: pointer;
+    transition: all 0.3s;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    color: white;
+    font-weight: 600;
+    box-shadow: 0 8px 20px rgba(255, 107, 139, 0.2);
+}
+
+.item:hover {
+    transform: translateY(-5px) scale(1.05);
+    box-shadow: 0 15px 30px rgba(255, 107, 139, 0.3);
+}
+
+.item i {
+    font-size: 28px;
+}
+
+/* Actions */
+.actions {
+    display: flex;
+    gap: 15px;
+    justify-content: center;
+    margin: 30px 0;
+    flex-wrap: wrap;
+}
+
+.footer-note {
+    color: #888;
+    font-size: 14px;
+    margin-top: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+}
+
+.footer-note i {
+    color: #ff6b8b;
+    animation: heartbeat 1.5s infinite;
+}
+
+@keyframes heartbeat {
+
+    0%,
+    100% {
+        transform: scale(1);
+    }
+
+    50% {
+        transform: scale(1.2);
+    }
+}
+
+/* Confetti */
+.confetti {
+    position: fixed;
+    width: 15px;
+    height: 15px;
+    background: #ff6b8b;
+    top: -20px;
+    animation: fall linear forwards;
+    pointer-events: none;
+    z-index: 999;
+}
+
+@keyframes fall {
+    to {
+        transform: translateY(100vh) rotate(360deg);
+        opacity: 0;
+    }
+}
+
+/* Balloon Pop */
+.balloon-pop {
+    position: fixed;
+    width: 50px;
+    height: 50px;
+    background: radial-gradient(circle at 30% 30%, #ff6b8b, transparent);
+    border-radius: 50%;
+    animation: pop 0.5s forwards;
+    pointer-events: none;
+    z-index: 999;
+}
+
+@keyframes pop {
+    0% {
+        transform: scale(1);
+        opacity: 1;
+    }
+
+    100% {
+        transform: scale(3);
+        opacity: 0;
+    }
+}
+
+/* Mobile Responsive */
+@media (max-width: 600px) {
+    body {
+        padding: 10px;
+    }
+
+    .wrapper {
+        padding: 20px;
+    }
+
+    .header h1 {
+        font-size: 24px;
+        flex-direction: column;
+        gap: 5px;
+    }
+
+    .counter {
+        font-size: 80px;
+    }
+
+    .birthday-cake {
+        transform: scale(0.8);
+    }
+
+    .surprises {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 10px;
+    }
+
+    .actions {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .btn {
+        width: 100%;
+        max-width: 300px;
+        justify-content: center;
+    }
+}
